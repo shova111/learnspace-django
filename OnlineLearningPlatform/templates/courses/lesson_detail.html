@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }} | LearnSpace{% endblock %}
+{% block content %}
+<a class="text-link" href="{{ lesson.course.get_absolute_url }}">← Back to {{ lesson.course.title }}</a>
+<section class="page-heading">
+    <p class="eyebrow">VIDEO LESSON</p>
+    <h1>{{ lesson.title }}</h1>
+    <p>{{ lesson.description }}</p>
+</section>
+{% if lesson.video_file %}
+<div class="video-frame">
+    <video controls preload="metadata">
+        <source src="{{ lesson.video_file.url }}">
+        Your browser does not support video playback.
+    </video>
+</div>
+<p><a class="button" href="{{ lesson.video_file.url }}" download>Download video for offline viewing</a></p>
+{% elif lesson.video_url %}
+<p><a class="button" href="{{ lesson.video_url }}" target="_blank" rel="noopener">Open video lesson</a></p>
+{% else %}
+<p>No video has been added to this lesson yet.</p>
+{% endif %}
+{% if lesson.notes_file %}
+<p><a class="text-link" href="{{ lesson.notes_file.url }}" download>Download lesson notes (PDF) ↓</a></p>
+{% endif %}
+{% endblock %}

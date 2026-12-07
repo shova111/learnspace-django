@@ -1,0 +1,22 @@
+{% extends "base.html" %} {% block title %}Student Dashboard | LearnSpace{%
+endblock %} {% block content %}
+
+<div class="form-container">
+  <h1>Student Dashboard</h1>
+  <p>Welcome to your learning space!</p>
+
+  <h2>Available Courses</h2>
+
+  {% for course in courses %}
+  <div class="course-card">
+    <h3>{{ course.title }}</h3>
+    <p>{{ course.description }}</p>
+    <p>Teacher: {{ course.teacher.username }}</p>
+    <a href="{{ course.get_absolute_url }}">View Course</a>
+  </div>
+  {% empty %}
+  <p>No courses available yet.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

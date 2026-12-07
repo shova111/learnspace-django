@@ -1,0 +1,24 @@
+{% extends "base.html" %} {% block content %}
+<div class="form-container">
+  <h1>Teacher Dashboard</h1>
+
+  <p>Welcome, Teacher! Manage your courses and lessons here.</p>
+
+  <h2>My Courses</h2>
+
+  {% for course in courses %}
+  <div class="course-card">
+    <h3>{{ course.title }}</h3>
+    <p>{{ course.description }}</p>
+    <p>Category: {{ course.category }}</p>
+    <a href="{{ course.get_absolute_url }}">View Course</a>
+  </div>
+  {% empty %}
+  <p>You have not created any courses yet.</p>
+  {% endfor %}
+
+  <p>
+    <a href="/admin/courses/course/add/">Create a New Course</a>
+  </p>
+</div>
+{% endblock %}
